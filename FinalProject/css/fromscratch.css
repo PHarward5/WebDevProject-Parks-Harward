@@ -1,0 +1,411 @@
+:root {
+    --cream: #fbf7f4;
+    --blush: #f3d9d3;
+    --rose: #c76b6b;
+    --ink: #3a2e2e;
+    --muted: #8c7b78;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    text-align: center;
+    padding: 96px 24px 72px;
+    background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 100%);
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose);
+}
+
+.site-header .size-s { width: clamp(110px, 11vw, 150px); }
+.site-header .size-m { width: clamp(140px, 14vw, 200px); }
+
+.site-header h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 7vw, 4.75rem);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0.01em;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    color: var(--rose);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    width: 64px;
+    height: 1px;
+    background: var(--rose);
+    opacity: 0.5;
+}
+
+/* ---------- Content ---------- */
+.content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+}
+
+.content h2 {
+    font-weight: 400;
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--rose);
+    margin: 0 0 16px;
+}
+
+.reasons > li {
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+}
+
+.reasons > li::marker {
+    color: var(--rose);
+}
+
+.reasons ul {
+    margin-top: 6px;
+    font-size: 1rem;
+    color: var(--muted);
+    list-style-type: circle;
+}
+
+/* ---------- Photos (scrapbook layout) ---------- */
+
+/* Polaroid frame. Each photo sets its own tilt (and optional nudge)
+   with inline custom properties: --tilt, --x, --y */
+.frame {
+    --tilt: 0deg;
+    --x: 0px;
+    --y: 0px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 10px 10px 30px;
+    background: #fff;
+    border: 1px solid var(--blush);
+    outline: 2px solid var(--rose);
+    outline-offset: -6px;
+    border-radius: 4px;
+    box-shadow: 0 10px 24px rgba(58, 46, 46, 0.14), 0 2px 6px rgba(58, 46, 46, 0.08);
+    transform: translate(var(--x), var(--y)) rotate(var(--tilt));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover; /* each img sets object-position to keep the people centered */
+    border-radius: 2px;
+}
+
+.frame.landscape img {
+    aspect-ratio: 4 / 3;
+}
+
+.frame:hover {
+    transform: translate(var(--x), var(--y)) rotate(0deg) scale(1.05);
+    box-shadow: 0 18px 36px rgba(58, 46, 46, 0.22);
+    z-index: 5;
+}
+
+/* Sizes */
+.size-s { width: clamp(120px, 13vw, 170px); }
+.size-m { width: clamp(150px, 17vw, 230px); }
+.size-l { width: clamp(200px, 24vw, 320px); }
+.size-l.landscape { width: clamp(240px, 30vw, 400px); }
+
+/* A group of overlapping photos: the second one tucks under/over the first */
+.cluster {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.cluster > .frame + .frame {
+    margin-left: calc(var(--overlap, 50px) * -1);
+    margin-top: var(--drop, 80px);
+}
+
+/* Header with photos on both sides of the title */
+.site-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 32px;
+    padding: 72px 32px 96px;
+}
+
+.header-text {
+    padding: 0 8px;
+}
+
+.site-header h1 {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    white-space: nowrap;
+}
+
+/* Content bands */
+.content {
+    max-width: 1200px;
+    padding: 24px 32px 120px;
+}
+
+.band {
+    margin: 48px 0 72px;
+}
+
+.reasons-band {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 440px) 1fr;
+    align-items: center;
+    gap: 48px;
+    justify-items: center;
+}
+
+.band-title {
+    text-align: center;
+    margin-bottom: 40px !important;
+}
+
+.scatter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 48px 56px;
+}
+
+.content > .divider {
+    margin: 0 0 24px;
+}
+
+/* Video surrounded by photos */
+.video-band {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 720px) 1fr;
+    grid-template-areas:
+        "left  video right"
+        ".     below .";
+    align-items: center;
+    gap: 0 32px;
+}
+
+.video-left  { grid-area: left; justify-self: end; }
+.video-right { grid-area: right; justify-self: start; }
+
+.video-frame {
+    grid-area: video;
+    position: relative;
+    z-index: 1;
+    padding: 14px 14px 40px;
+    background: #fff;
+    border: 1px solid var(--blush);
+    outline: 2px solid var(--rose);
+    outline-offset: -7px;
+    border-radius: 4px;
+    box-shadow: 0 16px 36px rgba(58, 46, 46, 0.18), 0 2px 6px rgba(58, 46, 46, 0.08);
+}
+
+.video-frame iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 2px;
+}
+
+.video-below {
+    grid-area: below;
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+/* A vertical group: the second photo overlaps the bottom of the first */
+.stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.stack > .frame {
+    margin-left: var(--shift, 0px);
+}
+
+.stack > .frame + .frame {
+    margin-top: calc(var(--overlap, 60px) * -1);
+}
+
+/* Places We've Been: Tableau map in a Polaroid-style frame */
+.map-frame {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+    background: #fff;
+    border: 1px solid var(--blush);
+    outline: 2px solid var(--rose);
+    outline-offset: -7px;
+    border-radius: 4px;
+    box-shadow: 0 16px 36px rgba(58, 46, 46, 0.18), 0 2px 6px rgba(58, 46, 46, 0.08);
+}
+
+.map-frame tableau-viz {
+    display: block;
+    width: 100%;
+    height: 600px;
+}
+
+.map-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 600px;
+    background: var(--blush);
+    color: var(--rose);
+    font-style: italic;
+    font-size: 1.5rem;
+    border-radius: 2px;
+}
+
+/* On-page anchor links in the header */
+html {
+    scroll-behavior: smooth; /* glide to the section instead of jumping */
+}
+
+#video,
+#places {
+    scroll-margin-top: 32px; /* leave a little space above the section title */
+}
+
+.page-nav {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.page-nav a {
+    padding: 10px 22px;
+    border: 1px solid var(--rose);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--rose);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.page-nav a:hover,
+.page-nav a:focus-visible {
+    background: var(--rose);
+    color: #fff;
+}
+
+/* Buttons fixed to the bottom-right corner */
+.corner-buttons {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.corner-buttons a {
+    padding: 12px 22px;
+    border: 1px solid var(--rose);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--rose);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(58, 46, 46, 0.15);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.corner-buttons a:hover,
+.corner-buttons a:focus-visible {
+    background: var(--rose);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Tablet: title on top, photos below it */
+@media (max-width: 1000px) {
+    .site-header {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .header-text {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .reasons-band {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reasons-text {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+}
+
+/* Phone: drop the nudges, keep the tilts */
+@media (max-width: 600px) {
+    .site-header,
+    .reasons-band {
+        grid-template-columns: 1fr;
+    }
+
+    .frame {
+        transform: rotate(var(--tilt));
+    }
+
+    .frame:hover {
+        transform: rotate(0deg) scale(1.05);
+    }
+
+    .size-s { width: 140px; }
+    .size-m { width: 180px; }
+    .size-l,
+    .size-l.landscape { width: min(300px, 85vw); }
+
+    .content {
+        padding: 16px 20px 80px;
+    }
+}
